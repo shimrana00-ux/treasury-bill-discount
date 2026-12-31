@@ -1,24 +1,90 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Treasury Bill Discount — Shimran Alam</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(1000px 600px at 20% -10%,#14532d,transparent),#07110b;color:#eafff1}
-main{max-width:880px;margin:auto;padding:40px 20px}.badge{display:inline-block;padding:6px 12px;border:1px solid #2f7d4f;border-radius:999px;color:#8ef0b3;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:18px 0 10px}p{color:#b9d8c2;font-size:18px;line-height:1.6}
-.card{background:rgba(255,255,255,.06);border:1px solid rgba(142,240,179,.25);border-radius:24px;padding:26px;backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}label{font-size:13px;color:#8ef0b3;letter-spacing:.06em;text-transform:uppercase}
-input{width:100%;margin-top:8px;padding:14px;border-radius:14px;border:1px solid #2f7d4f;background:#0b1d12;color:#fff;font-size:18px}
-.out{margin-top:24px;padding:22px;border-radius:18px;background:linear-gradient(135deg,#16a34a,#065f46);text-align:center}
-.out b{font-size:clamp(30px,5vw,48px);display:block}.insight{margin-top:18px;border-left:4px solid #f5c542;padding:12px 16px;background:rgba(245,197,66,.08)}
-footer{margin-top:28px;color:#7fa58b;font-size:14px}a{color:#8ef0b3}
-</style></head><body><main>
-<span class="badge">Bonds · Eleanor Ridge free tool</span><h1>Treasury Bill Discount</h1><p>T-Bill discount yield.</p>
-<section class="card"><div class="grid"><div><label for="a">Price $</label><input id="a" type="number" step="any" value="9850"></div><div><label for="b">Face $</label><input id="b" type="number" step="any" value="10000"></div><div><label for="c">Days</label><input id="c" type="number" step="any" value="182"></div><div><label for="d">State tax %</label><input id="d" type="number" step="any" value="5"></div></div>
-<div class="out"><span>% annualized</span><b id="result">—</b></div>
-<div class="insight"><strong>Desk note:</strong> State-tax-free cash with a date.</div></section>
-<footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
-</main><script>
-const ids=['a','b','c','d'];
-function calc(){const [a,b,c,d]=ids.map(i=>parseFloat(document.getElementById(i).value)||0);
-let v; try{v=((b-a)/a*365/c*100);}catch(e){v=NaN}
-document.getElementById('result').textContent=isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:2}):'—';}
-ids.forEach(i=>document.getElementById(i).addEventListener('input',calc));calc();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Treasury Bill Discount — Eleanor Ridge</title>
+  <meta name="description" content="T-Bill discount / bond-equivalent yield. Free tool from Eleanor Ridge.">
+  <meta name="theme-color" content="#050d0a">
+  <meta name="color-scheme" content="dark">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#050d0a;--border:rgba(155,216,180,0.18);--text:#f0fdf4;--text-secondary:#a7d4b8;--text-muted:#6b9b7d;--accent:#7ee2a8;--accent-soft:rgba(126,226,168,0.12);--gold:#e8c87a;--gold-soft:rgba(232,200,122,0.15);--positive:#4ade80;--radius-sm:10px;--radius:16px;--radius-lg:24px;--radius-full:9999px}
+    *,*::before,*::after{box-sizing:border-box}body{margin:0;min-height:100dvh;font-family:"Inter",system-ui,sans-serif;background:radial-gradient(ellipse 90% 60% at 15% -15%,rgba(20,83,45,0.55),transparent 55%),var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+    main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+    .brand{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+    .brand::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+    h1{font-size:clamp(2rem,5.5vw,3.15rem);font-weight:800;letter-spacing:-.038em;line-height:1.05;margin:0 0 12px;background:linear-gradient(135deg,#f0fdf4,#a7d4b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .subtitle{font-size:1.05rem;color:var(--text-secondary);margin:0 0 36px;max-width:48ch}
+    .card{background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 26px;backdrop-filter:blur(12px);box-shadow:0 24px 48px -12px rgba(0,0,0,.45)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+    .field{display:flex;flex-direction:column;gap:7px}label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary)}
+    input[type=number]{width:100%;padding:14px 16px;font-size:1.125rem;font-weight:500;font-family:inherit;color:var(--text);background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:var(--radius-sm);outline:none;-moz-appearance:textfield}
+    input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+    input[type=number]:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    .results{margin-top:28px;padding:24px;border-radius:var(--radius);background:linear-gradient(145deg,rgba(20,83,45,.55),rgba(5,13,10,.8));border:1px solid rgba(232,200,122,.35);display:grid;gap:16px}
+    .result-label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+    .result-value{font-size:clamp(2.1rem,6vw,2.85rem);font-weight:800;letter-spacing:-.03em}
+    .insight{padding:12px 14px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 10px 10px 0;font-size:.9rem;color:var(--text-secondary)}.insight strong{color:var(--gold)}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    button{font-family:inherit;font-size:.9rem;font-weight:600;padding:11px 18px;border-radius:var(--radius-full);cursor:pointer;border:1px solid transparent}
+    .btn-reset{background:transparent;color:var(--gold);border-color:rgba(232,200,122,.45)}.btn-copy{background:var(--accent-soft);color:var(--accent);border-color:rgba(126,226,168,.35)}.btn-copy.copied{color:var(--positive)}
+    .cross{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}.cross a{padding:8px 14px;font-size:.85rem;color:var(--text-secondary);text-decoration:none;border:1px solid var(--border);border-radius:var(--radius-full)}.cross a:hover{color:var(--accent);background:var(--accent-soft)}
+    .disclaimer{margin-top:22px;font-size:.82rem;color:var(--text-muted)}footer{margin-top:48px;text-align:center;font-size:.8rem;color:var(--text-muted)}footer a{color:var(--accent);text-decoration:none}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">Eleanor Ridge</div>
+      <h1>Treasury Bill Discount</h1>
+      <p class="subtitle">Bond-equivalent yield from price, face, and days to maturity. State-tax-free cash with a date.</p>
+    </header>
+    <section class="card">
+      <div class="grid">
+        <div class="field"><label for="price">Price ($)</label><input id="price" type="number" value="9850" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="face">Face ($)</label><input id="face" type="number" value="10000" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="days">Days to maturity</label><input id="days" type="number" value="182" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="state">State tax % (info)</label><input id="state" type="number" value="5" step="any" inputmode="decimal"></div>
+      </div>
+      <div class="results" role="status" aria-live="polite">
+        <div><div class="result-label">Annualized yield</div><div class="result-value" id="yld">—</div></div>
+        <div class="insight" id="insight"><strong>Insight:</strong> Enter price, face and days.</div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-reset" id="reset">Reset inputs</button>
+        <button type="button" class="btn-copy" id="copy">Copy results</button>
+      </div>
+      <p class="disclaimer">For education only. Simplified bond-equivalent style annualization. Not investment advice.</p>
+    </section>
+    <nav class="cross">
+      <a href="https://shimrana00-ux.github.io/yield-curve-reader/">Yield Curve</a>
+      <a href="https://shimrana00-ux.github.io/wacc-calculator/">WACC</a>
+      <a href="https://shimrana00-ux.github.io/fin/">All 200 tools</a>
+    </nav>
+    <footer>Free tool by <a href="https://github.com/shimrana00-ux">Eleanor Ridge</a> · <a href="https://github.com/shimrana00-ux/treasury-bill-discount">Source</a> · MIT</footer>
+  </main>
+  <script>
+    (function(){
+      const $=id=>document.getElementById(id);
+      const n=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:0};
+      const defaults={price:"9850",face:"10000",days:"182",state:"5"};
+      function calc(){
+        const price=n("price"),face=n("face"),days=n("days");
+        const yld=price>0&&days>0?((face-price)/price)*(365/days)*100:NaN;
+        $("yld").textContent=Number.isFinite(yld)?yld.toLocaleString(undefined,{maximumFractionDigits:2})+"%":"—";
+        let msg="";
+        if(!Number.isFinite(yld)) msg="<strong>Insight:</strong> Enter positive price and days.";
+        else if(yld>5) msg="<strong>Insight:</strong> Attractive short-term cash yield under these inputs. Compare to after-tax alternatives.";
+        else msg="<strong>Insight:</strong> Modest T-Bill yield. Useful as a risk-free reference rate.";
+        $("insight").innerHTML=msg;
+      }
+      ["price","face","days","state"].forEach(id=>$(id).addEventListener("input",calc));
+      $("reset").onclick=()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);calc()};
+      $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(`Annualized yield: ${$("yld").textContent}`);const b=$("copy");b.textContent="Copied";b.classList.add("copied");setTimeout(()=>{b.textContent="Copy results";b.classList.remove("copied")},1600)}catch(e){}};
+      calc();
+    })();
+  </script>
+</body>
+</html>
